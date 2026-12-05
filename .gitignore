@@ -1,0 +1,11 @@
+build/
+build-*/
+dist/
+saves/*.sav
+saves/*.tmp
+settings.ini
+controls.ini
+*.o
+*.obj
+*.exe
+*.bmp
