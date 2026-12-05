@@ -297,13 +297,13 @@ void drawSettings(SDL_Renderer* r, const Game& g, const Input& in, const Setting
     const char* labels[] = {"ESCALA DE VENTANA", "PANTALLA COMPLETA", "VSYNC", "LIMITE DE FPS",
                             "BRILLO GENERAL", "CALIDAD VISUAL", "VOLUMEN MUSICA", "VOLUMEN EFECTOS",
                             "ESCALA DE INTERFAZ", "ZONA MUERTA MANDO", "SENSIBILIDAD MANDO",
-                            "INVERTIR EJE Y", "VIBRACION", "CONTROLES TACTILES", "CONTROLES...", "VOLVER"};
-    const int kItems = 16;
+                            "INVERTIR EJE Y", "VIBRACION", "CONTROLES TACTILES", "TIPO DE MANDO", "CONTROLES...", "VOLVER"};
+    const int kItems = 17;
     char val[96];
     for (int i = 0; i < kItems; ++i) {
-        int ry = y + 22 + i * 13;
+        int ry = y + 20 + i * 12;
         bool sel = i == g.settingsSel;
-        if (sel) fillRect(r, x + 6, ry - 2, w - 12, 12, {28, 34, 48, 255});
+        if (sel) fillRect(r, x + 6, ry - 2, w - 12, 11, {28, 34, 48, 255});
         drawText(r, x + 12, ry, labels[i], sel ? Color{255, 255, 255, 255} : Color{170, 178, 195, 255}, 1);
         switch (i) {
             case 0: std::snprintf(val, sizeof val, "%dX (%dX%d)", s.windowScale, kW * s.windowScale, kH * s.windowScale); break;
@@ -320,6 +320,7 @@ void drawSettings(SDL_Renderer* r, const Game& g, const Input& in, const Setting
             case 11: std::snprintf(val, sizeof val, "%s", s.invertY ? "SI" : "NO"); break;
             case 12: std::snprintf(val, sizeof val, "%s", s.rumble ? "SI" : "NO"); break;
             case 13: std::snprintf(val, sizeof val, "%s", s.touchMode == 0 ? "AUTO" : s.touchMode == 1 ? "SI" : "NO"); break;
+            case 14: { const char* pn[] = {"DETECTAR", "XBOX", "PLAYSTATION", "GENERICO"}; std::snprintf(val, sizeof val, "%s", pn[s.padType]); break; }
             default: val[0] = '\0'; break;
         }
         if (val[0]) {

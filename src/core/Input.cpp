@@ -221,7 +221,7 @@ void Input::rumble(float strength, int ms, bool enabled) {
 std::string Input::label(Action a) const {
     const KeyBind& kb = bind_.a[idx(a)];
     if (lastDevice_ == Device::Gamepad && pad_) {
-        if (kb.pad >= 0) return padButtonLabel(kb.pad, padKind_);
+        if (kb.pad >= 0) return padButtonLabel(kb.pad, padKind());
         if (a == Action::Up || a == Action::Down || a == Action::Left || a == Action::Right) return "DPAD";
         return "";
     }

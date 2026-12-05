@@ -48,7 +48,9 @@ public:
     Vec2 mouseLogical() const { return mouse_; }
 
     Device lastDevice() const { return lastDevice_; }
-    PadKind padKind() const { return padKind_; }
+    PadKind padKind() const { return padOverride_ != PadKind::None ? padOverride_ : padKind_; }
+    // Tipo de mando elegido en Configuración; None = detectar automáticamente.
+    void setPadOverride(PadKind k) { padOverride_ = k; }
     const std::string& padName() const { return padName_; }
     bool padConnected() const { return pad_ != nullptr; }
     bool consumePadChange();
@@ -77,6 +79,7 @@ private:
     SDL_GameController* pad_ = nullptr;
     SDL_JoystickID padId_ = -1;
     PadKind padKind_ = PadKind::None;
+    PadKind padOverride_ = PadKind::None;
     std::string padName_;
     bool padChanged_ = false;
     Bindings bind_ = defaultBindings();

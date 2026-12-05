@@ -63,6 +63,7 @@ int main() {
     g.screen = Screen::Settings; g.settingsSel = 4; SDL_RenderClear(r); drawSettings(r, g, in, st, 1); SDL_RenderPresent(r); shot(r, "t_settings2");
     g.screen = Screen::Playing; g.debugOn = false; SDL_RenderClear(r); drawScene(r,g,3.f); L.draw(r); drawHud(r,g,in,1,3.f); drawTouchControls(r,g,in); SDL_RenderPresent(r); shot(r, "t_touch");
     g.screen = Screen::Controls; g.ctrlSel_ = 4; SDL_RenderClear(r); drawControls(r, g, in); SDL_RenderPresent(r); shot(r, "t_controls");
+    g.screen = Screen::Settings; g.settingsSel = 14; SDL_RenderClear(r); drawSettings(r, g, in, st, 1); SDL_RenderPresent(r); shot(r, "t_settings3");
     std::printf("capturas generadas\n");
     return 0;
 }

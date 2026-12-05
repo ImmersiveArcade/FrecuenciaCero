@@ -27,6 +27,7 @@ struct Settings {
     int quality = kLegacy ? 0 : 1;   // 0 ahorro, 1 normal, 2 alta calidad
     int brightness = 45;             // 0..100, iluminación general
     int touchMode = 0;               // 0 automático, 1 siempre, 2 nunca
+    int padType = 0;                 // 0 detectar, 1 Xbox, 2 PlayStation, 3 genérico
 };
 
 constexpr int kFpsCaps[] = {30, 60, 120, 144, 0};  // 0 = sin límite

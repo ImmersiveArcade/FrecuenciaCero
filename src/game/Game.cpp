@@ -6,6 +6,18 @@
 
 namespace fc {
 
+namespace {
+// 0 detectar, 1 Xbox, 2 PlayStation, 3 genérico (None = detectar).
+PadKind padKindFromSetting(int v) {
+    switch (v) {
+        case 1: return PadKind::Xbox;
+        case 2: return PadKind::PlayStation;
+        case 3: return PadKind::Generic;
+        default: return PadKind::None;
+    }
+}
+}  // namespace
+
 const RecipeDef Game::kRecipes[Game::kRecipeCount] = {
     {Module::Lente,         "LENTE DE ALCANCE",   "ALCANCE +40 POR CIENTO", 3, 1, 0},
     {Module::Condensador,   "CONDENSADOR",        "ENERGIA MAXIMA +40",     0, 2, 1},
@@ -195,6 +207,7 @@ float Game::lightAt(Vec2 p, const std::vector<LightSrc>& lights) const {
 void Game::update(float dt, Input& in) {
     elapsed += dt;
     in.setBindings(active_);
+    in.setPadOverride(settings_ ? padKindFromSetting(settings_->padType) : PadKind::None);
     if (in.pressed(Action::Debug)) debugOn = !debugOn;
     applyQuality();
     if (toastT > 0.f) toastT -= dt;
@@ -302,7 +315,7 @@ void Game::updateMap(Input& in) {
 }
 
 void Game::updateSettings(Input& in) {
-    constexpr int kItems = 16;
+    constexpr int kItems = 17;
     if (in.pressed(Action::Cancel)) {
         saveSettings(*settings_, kSettingsPath);
         screen = prevScreen;
@@ -330,7 +343,8 @@ void Game::updateSettings(Input& in) {
         case 11: if (dir || confirm) s.invertY = !s.invertY; break;
         case 12: if (dir || confirm) s.rumble = !s.rumble; break;
         case 13: if (dir || confirm) s.touchMode = (s.touchMode + (dir < 0 ? 2 : 1)) % 3; break;
-        case 14:
+        case 14: if (dir || confirm) s.padType = (s.padType + (dir < 0 ? 3 : 1)) % 4; break;
+        case 15:
             if (confirm) { prevScreen = Screen::Settings; ctrlSel_ = 0; ctrlCapturing_ = false; screen = Screen::Controls; }
             break;
         default:

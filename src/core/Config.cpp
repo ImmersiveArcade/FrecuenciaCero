@@ -29,11 +29,13 @@ bool loadSettings(Settings& s, const std::string& path) {
         else if (k == "quality") ss >> s.quality;
         else if (k == "brightness") ss >> s.brightness;
         else if (k == "touchMode") ss >> s.touchMode;
+        else if (k == "padType") ss >> s.padType;
     }
     s.windowScale = clampv(s.windowScale, 1, kMaxScale);
     s.quality = clampv(s.quality, 0, 2);
     s.brightness = clampv(s.brightness, 0, 100);
     s.touchMode = clampv(s.touchMode, 0, 2);
+    s.padType = clampv(s.padType, 0, 3);
     s.fpsCapIndex = clampv(s.fpsCapIndex, 0, 4);
     s.musicVol = clampv(s.musicVol, 0, 10);
     s.sfxVol = clampv(s.sfxVol, 0, 10);
@@ -59,7 +61,8 @@ bool saveSettings(const Settings& s, const std::string& path) {
         << "rumble=" << (s.rumble ? 1 : 0) << "\n"
         << "quality=" << s.quality << "\n"
         << "brightness=" << s.brightness << "\n"
-        << "touchMode=" << s.touchMode << "\n";
+        << "touchMode=" << s.touchMode << "\n"
+        << "padType=" << s.padType << "\n";
     return static_cast<bool>(out);
 }
 
